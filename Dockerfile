@@ -4,7 +4,7 @@
 # built here because applying migrations needs the SDK and the dotnet-ef tool, neither of which the
 # runtime image carries - the bundle is a plain executable that a one-shot container can run before
 # the API starts, so the deployed image never needs the SDK.
-FROM mcr.microsoft.com/dotnet/sdk:10.0.404@sha256:046c6df62a10abcd536338aeefa0aba0faa63d028f35250e50ef62feb2a034db AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0.405@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd AS build
 WORKDIR /source
 
 # Restored first and on their own so the tool and package layers survive a source-only change.
@@ -49,7 +49,7 @@ RUN LIBRARY_DATA_CONNECTIONSTRING="Host=localhost;Port=5432;Database=library;Use
         --force
 
 # Runtime stage.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.15@sha256:8f53668f73aeeaa7a97b2306c11c982889bbb9e2f30f2054e791ebc42658aa1c AS final
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42e53a5666564830cd7 AS final
 WORKDIR /app
 
 # curl is installed for the container health check alone: the runtime image ships neither curl nor
